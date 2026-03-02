@@ -37,7 +37,7 @@ production-control-api
 ### Stack utilizada
 
 ### Backend
-- Java 21
+- Java 17
 - Spring Boot 3
 - Spring Data JPA
 - Hibernate
