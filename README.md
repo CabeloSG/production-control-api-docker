@@ -1,234 +1,187 @@
-# 🏭 ERP Production Control — Industrial SaaS
+# 🚀 ERP Production Control
 
-![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/SpringBoot-3.x-brightgreen)
-![React](https://img.shields.io/badge/React-TypeScript-blue)
-![Clean Architecture](https://img.shields.io/badge/Architecture-Clean-blueviolet)
-![Status](https://img.shields.io/badge/Status-Production%20Ready-success)
-
-Sistema ERP Industrial Full Stack desenvolvido com foco em **controle de produção**, **BOM (Bill of Materials)** e **Dashboard em tempo real**.
-
-Projeto construído como case real de arquitetura enterprise.
+Sistema ERP simplificado para **controle de produção industrial**, desenvolvido como projeto de portfólio, aplicando boas práticas de arquitetura Full Stack.
 
 ---
 
-# 🎯 Objetivo do Projeto
+## 📌 Visão Geral
 
-Simular um ERP industrial semelhante a:
+O sistema permite:
 
-- SAP Manufacturing
-- Oracle Netsuite Manufacturing
-- TOTVS Produção
+✔ Cadastro de Produtos  
+✔ Cadastro de Matérias-primas  
+✔ Associação Produto ↔ Matéria-prima (BOM – Bill of Materials)  
+✔ Dashboard Industrial em tempo real  
+✔ Controle de estoque base para produção  
 
-Com foco em:
+Projeto desenvolvido com foco em:
 
-- Escalabilidade
 - Arquitetura limpa
-- Separação de camadas
-- Dashboard realtime
+- Separação Front-end / Back-end
+- API REST
+- Dockerização completa
+- Testes automatizados (Cypress)
 
 ---
 
-# 🧱 Arquitetura
-
-## Backend (Clean Architecture)
+## 🏗️ Arquitetura
 
 
-Domain
-├── Entities
-├── Repositories (interfaces)
-└── Services
-
-Application
-├── DTOs
-├── UseCases
-└── Mappers
-
-Infrastructure
-├── Controllers (REST)
-├── Persistence (JPA)
-└── Config / Exception Handling
+production-control-api
+│
+├── production-control-api # Backend (Spring Boot)
+├── production-control-front # Frontend (React + Vite)
+└── docker-compose.yml # Orquestração completa
 
 
-### Tecnologias
+### Stack utilizada
 
-- Java 17
-- Spring Boot
+### Backend
+- Java 21
+- Spring Boot 3
 - Spring Data JPA
+- Hibernate
 - MySQL
-- Swagger OpenAPI
 - Maven
 
----
-
-## Frontend (Industrial UI)
-
-
-pages/
-├── Dashboard
-├── Products
-├── RawMaterials
-└── BillOfMaterials
-
-components/
-├── UI
-└── Dashboard Charts
-
-
-### Tecnologias
-
-- React + TypeScript
+### Frontend
+- React
+- TypeScript
 - Vite
+- Recharts (Dashboard)
 - Axios
-- Recharts
+
+### DevOps
+- Docker
+- Docker Compose
+
+### Testes
 - Cypress (E2E)
 
 ---
 
-# 📦 Funcionalidades
+## ⚙️ Funcionalidades (RFs)
 
-## RF003 — Bill Of Materials (BOM)
+### RF005 — CRUD Produtos
+- Criar
+- Listar
+- Editar
+- Excluir
 
-✔ Associar matéria-prima ao produto  
-✔ CRUD completo  
-✔ Inline Edit (nível SAP)  
-✔ Validação industrial
+### RF006 — CRUD Matéria-Prima
+- Gestão de estoque
 
----
+### RF007 — Bill Of Materials
+- Associação Produto x Matéria-prima
 
-## RF004 — Capacidade de Produção
-
-✔ Cálculo automático  
-✔ Material limitante  
-✔ Dashboard realtime
-
----
-
-## RF005 — Produtos
-
-✔ CRUD completo  
-✔ Validações  
-✔ Modal profissional
+### RF008 — Dashboard Industrial
+- Capacidade de produção
+- Gráfico em tempo real
+- Indicadores visuais
 
 ---
 
-## RF006 — Matérias-Primas
+## 🐳 Executando com Docker (RECOMENDADO)
 
-✔ Controle de estoque  
-✔ Validação de integridade  
-✔ Bloqueio quando associado ao BOM
+### Pré-requisitos
 
----
-
-## RF007 — Associação BOM
-
-✔ Select inteligente  
-✔ Feedback visual (Toast)  
-✔ Atualização realtime
+- Docker Desktop instalado
 
 ---
 
-## RF008 — Dashboard Industrial
+### Subir aplicação completa
 
-✔ KPIs industriais  
-✔ Gráfico de capacidade  
-✔ Status operacional:
-
-- 🟢 OK
-- 🟡 RISCO
-- 🔴 PARADO
-
----
-
-# 🔄 Fluxo ERP
-
-
-Produto
-↓
-Matéria-Prima
-↓
-BOM (Associação)
-↓
-Cálculo de Capacidade
-↓
-Dashboard Industrial
-
-
----
-
-# 🧪 Testes
-
-## Backend
-
-- Testes unitários
-- Testes de integração (SpringBootTest)
-
-## Frontend
-
-- Cypress E2E
-
-Fluxo testado:
-
-
-Produto → Matéria-Prima → BOM → Dashboard
-
-
----
-
-# ▶️ Executar Projeto
-
-## Backend
+Na raiz do projeto:
 
 ```bash
+docker compose up --build
+Serviços disponíveis
+Serviço	URL
+Frontend	http://localhost:5173
+
+Backend API	http://localhost:8080
+
+Swagger	http://localhost:8080/swagger
+🧪 Executando Testes E2E (Cypress)
+Instalar dependências (frontend)
+cd production-control-front
+npm install
+Abrir Cypress
+npx cypress open
+Executar fluxo ERP completo
+
+Arquivo:
+
+cypress/e2e/erp-production-flow.cy.ts
+
+O teste cobre:
+
+Cadastro de Produto
+
+Cadastro de Matéria-prima
+
+Associação BOM
+
+Validação Dashboard
+
+▶️ Executando sem Docker
+Backend
 cd production-control-api
 mvn spring-boot:run
-
-Swagger:
-
-http://localhost:8080/swagger-ui.html
 Frontend
 cd production-control-front
 npm install
 npm run dev
-
-App:
-
-http://localhost:5173
-Cypress
-npx cypress open
 📊 Dashboard Industrial
 
-Capacidade por produto
+O dashboard apresenta:
 
-Material limitante
+Produtos cadastrados
 
-Atualização automática
+Gráfico de valores
 
-Indicadores em tempo real
+Indicadores operacionais
 
-🧠 Decisões Técnicas
+Visual industrial moderno
 
-Clean Architecture para isolamento de regras de negócio
+🧠 Decisões Arquiteturais
 
-UseCases independentes da infraestrutura
+Separação clara Front / API
 
-DTOs para boundary control
+API REST Stateless
 
-Repository Pattern
+Banco relacional para integridade
 
-UI desacoplada por componentes
+Componentização React
 
-Dashboard com polling realtime
+Docker para ambiente reproduzível
 
 👨‍💻 Autor
 
 Leandro Gonçalves
 
-Projeto desenvolvido como case Full Stack.
+Projeto desenvolvido como demonstração técnica para avaliação prática Full Stack.
 
-⭐ Resultado
+📌 Observações
 
-✔ Arquitetura Enterprise
-✔ ERP Industrial real
-✔ Dashboard SaaS
-✔ Projeto Portfólio Senior
+Este projeto foi construído com foco em:
+
+Código limpo
+
+Organização enterprise
+
+Padrão portfólio Senior
+
+Facilidade de deploy
+
+
+---
+
+# ⭐ Resultado
+
+Esse README passa imagem de:
+
+✔ Desenvolvedor Senior  
+✔ Projeto real corporativo  
+✔ Arquitetura profissional  
+✔ DevOps básico aplicado  
